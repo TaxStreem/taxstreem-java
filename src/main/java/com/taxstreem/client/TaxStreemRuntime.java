@@ -49,11 +49,18 @@ public final class TaxStreemRuntime {
         this(apiKey, baseUrl, maxRetries, timeout, defaultSender());
     }
 
+    /** Drops trailing slashes in one pass (a regular expression here can run slowly on a long run of slashes). */
+    static String trimTrailingSlashes(String value) {
+        int end = value.length();
+        while (end > 0 && value.charAt(end - 1) == '/') end--;
+        return value.substring(0, end);
+    }
+
     TaxStreemRuntime(String apiKey, String baseUrl, int maxRetries, Duration timeout, HttpSender sender) {
         if (apiKey == null || apiKey.isEmpty()) {
             throw new IllegalArgumentException("An API key is needed (txsm_test_... or txsm_live_...).");
         }
-        String b = baseUrl == null ? DEFAULT_BASE_URL : baseUrl.replaceAll("/+$", "");
+        String b = baseUrl == null ? DEFAULT_BASE_URL : trimTrailingSlashes(baseUrl);
         this.apiKey = apiKey;
         this.baseUrl = b.endsWith("/v1") ? b.substring(0, b.length() - 3) : b;
         this.maxRetries = Math.max(0, maxRetries);
