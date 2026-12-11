@@ -4,7 +4,7 @@
 
   <groupId>com.taxstreem</groupId>
   <artifactId>taxstreem-java-sdk</artifactId>
-  <version>1.0</version>
+  <version>1.1.0</version>
   <packaging>jar</packaging>
 
   <name>taxstreem-java-sdk</name>
@@ -97,7 +97,7 @@
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
         <configuration>
-          <release>21</release>
+          <release>17</release>
         </configuration>
       </plugin>
 
