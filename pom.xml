@@ -4,7 +4,7 @@
 
   <groupId>com.taxstreem</groupId>
   <artifactId>taxstreem-java-sdk</artifactId>
-  <version>1.0</version>
+  <version>1.1.0</version>
   <packaging>jar</packaging>
 
   <name>taxstreem-java-sdk</name>
@@ -70,7 +70,8 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-gpg-plugin</artifactId>
-        <version>3.1.0</version>
+        <!-- 3.2+: reads the passphrase from MAVEN_GPG_PASSPHRASE and signs without a terminal (CI) -->
+        <version>3.2.7</version>
         <executions>
           <execution>
             <id>sign-artifacts</id>
@@ -97,7 +98,7 @@
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
         <configuration>
-          <release>21</release>
+          <release>17</release>
         </configuration>
       </plugin>
 
@@ -137,7 +138,7 @@
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
-      <version>2.21.1</version>
+      <version>2.21.9</version>
     </dependency>
   </dependencies>
 </project>

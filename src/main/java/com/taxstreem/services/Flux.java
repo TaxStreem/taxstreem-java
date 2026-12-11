@@ -1,7 +1,9 @@
 package com.taxstreem.services;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.taxstreem.api.FluxApi;
 import com.taxstreem.client.IApiClient;
+import com.taxstreem.client.TaxStreemRuntime;
 import com.taxstreem.dto.VAT.BatchFilingResponseDto;
 import com.taxstreem.dto.VAT.FilingResponseDto;
 import com.taxstreem.dto.VAT.VatFilingBatchPayloadDto;
@@ -9,10 +11,20 @@ import com.taxstreem.dto.VAT.VatFilingPayloadDto;
 import com.taxstreem.dto.WHT.WhtFilingBatchPayloadDto;
 import com.taxstreem.dto.WHT.WhtFilingPayloadDto;
 
-public class Flux {
+/**
+ * Flux: every endpoint (vatSingle, validateRc, citSingle...) from {@link FluxApi}, plus the version 1.0 methods below,
+ * which take the DTOs and are kept so existing code keeps working.
+ */
+public class Flux extends FluxApi {
     private final IApiClient apiClient;
 
+    /** Version 1.0: only the DTO methods below work on a Flux made this way. */
     public Flux(IApiClient apiClient) {
+        this(apiClient, null);
+    }
+
+    public Flux(IApiClient apiClient, TaxStreemRuntime runtime) {
+        super(runtime);
         this.apiClient = apiClient;
     }
 

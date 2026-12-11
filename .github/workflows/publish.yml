@@ -1,0 +1,45 @@
+# Uploads the SDK to Maven Central when a GitHub release is published (tag vX.Y.Z, matching pom.xml).
+# The upload waits in central.sonatype.com > Deployments until someone presses Publish (autoPublish is false in pom.xml).
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   CENTRAL_TOKEN_USERNAME, CENTRAL_TOKEN_PASSWORD  a user token from central.sonatype.com > account > Generate User Token
+#   GPG_PRIVATE_KEY, GPG_PASSPHRASE                 the signing key (ASCII-armoured private key) and its passphrase
+name: Publish to Maven Central
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          server-id: central
+          server-username: CENTRAL_TOKEN_USERNAME
+          server-password: CENTRAL_TOKEN_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+
+      - name: Release tag matches pom.xml
+        run: |
+          version="$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)"
+          if [ "${GITHUB_REF_NAME#v}" != "$version" ]; then
+            echo "Release tag ${GITHUB_REF_NAME} does not match pom.xml version ${version}." >&2
+            exit 1
+          fi
+
+      - name: Test, sign and upload
+        run: mvn -B deploy
+        env:
+          CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
+          CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
