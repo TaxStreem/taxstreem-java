@@ -70,7 +70,8 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-gpg-plugin</artifactId>
-        <version>3.1.0</version>
+        <!-- 3.2+: reads the passphrase from MAVEN_GPG_PASSPHRASE and signs without a terminal (CI) -->
+        <version>3.2.7</version>
         <executions>
           <execution>
             <id>sign-artifacts</id>
